@@ -1,13 +1,15 @@
 import type { ArchiveEdition } from "./types";
 import { acts } from "./2024-chapters";
-import { rowsFromFolder } from "./gallery-folder";
+import { imagePicker, photoPicker } from "./gallery-folder";
 import hero from "../../assets/archive/2024/hero.webp";
+import card from "../../assets/archive/2024/gallery/group-line-up.webp";
 import poster from "../../assets/archive/2024/poster.webp";
 
-// Drop photos into assets/archive/2024/gallery/ and they appear in the gallery.
-const galleryPhotos = import.meta.glob<{ default: ImageMetadata }>(
-  "../../assets/archive/2024/gallery/*.{webp,jpg,jpeg,png}",
-  { eager: true },
+const photo = photoPicker(
+  import.meta.glob<{ default: ImageMetadata }>("../../assets/archive/2024/gallery/*.webp", { eager: true }),
+);
+const speaker = imagePicker(
+  import.meta.glob<{ default: ImageMetadata }>("../../assets/archive/2024/speakers/*.webp", { eager: true }),
 );
 
 const RECAP = "https://www.home-assistant.io/blog/2024/04/24/state-of-the-open-home-2024/";
@@ -16,9 +18,13 @@ export const edition2024: ArchiveEdition = {
   year: 2024,
   description:
     "Relive State of the Open Home 2024: watch the full livestream chapter by chapter, including the launch of the Open Home Foundation.",
+  theme: {
+    background: "linear-gradient(262.22deg, #0cbef5 4.25%, #ac9cd1 94.66%)",
+    tone: "dark",
+  },
   hero: {
     image: hero,
-    alt: "The State of the Open Home 2024 studio set during the broadcast",
+    alt: "A camera operator filming the panel on the State of the Open Home 2024 studio set",
     paragraphs: [
       "State of the Open Home 2024 was the night we unveiled the Open Home Foundation: a new non-profit created to fight for privacy, choice, and sustainability in the smart home.",
       "Streamed live on April 20, it brought together the people behind Home Assistant, WLED, Zigbee2MQTT, Rhasspy and Z-Wave JS, celebrated an estimated 1 million Home Assistant installations, and shared a roadmap full of new features.",
@@ -32,11 +38,33 @@ export const edition2024: ArchiveEdition = {
   },
   speakers: {
     intro: "The people who took to the stage to share what we’d been building.",
-    photos: [], // TODO: picture-only speaker cards
+    photos: [
+      { firstName: "Paulus", lastName: "Schoutsen", role: "President", company: "Open Home Foundation", image: speaker("paulus") },
+      { firstName: "Mike", lastName: "Hansen", role: null, company: null, image: speaker("mike") },
+      { firstName: "Franck", lastName: "Nijhof", role: "Lead of Home Assistant", company: "Open Home Foundation", image: speaker("franck") },
+      { firstName: "Uwe", lastName: "Bernitt", role: null, company: null, image: speaker("uwe") },
+      { firstName: "Madelena", lastName: "Mak", role: "Lead of Product & Design", company: "Open Home Foundation", image: speaker("madelena") },
+    ],
   },
   gallery: {
     intro: "A look back at State of the Open Home 2024, on and behind the scenes.",
-    rows: rowsFromFolder(galleryPhotos, 2024),
+    rows: [
+      [
+        photo("camera-on-panel", "A camera operator filming the panel at the long studio table", "landscape"),
+        photo("presenter-red-jacket", "A presenter in a red jacket at the studio desk", "portrait"),
+        photo("group-line-up", "The State of the Open Home 2024 team lined up behind the studio table", "landscape"),
+        photo("unboxing-at-the-table", "A presenter showing hardware from a stack of boxes at the table", "landscape"),
+        photo("panel-at-the-table", "A panel discussion around the studio table under the State of the Open Home screen", "landscape"),
+        photo("paulus-at-desk", "Paulus Schoutsen presenting from the desk", "portrait"),
+      ],
+      [
+        photo("camera-on-presenter", "A camera crew filming the presenter at the desk", "landscape"),
+        photo("empty-set", "The empty studio set lit up before the show", "landscape"),
+        photo("crew-on-set", "Crew and presenters chatting on set between segments", "portrait"),
+        photo("camera-monitor", "A camera monitor showing the live shot", "portrait"),
+        photo("franck-at-desk", "Franck Nijhof presenting from the desk", "landscape"),
+      ],
+    ],
   },
   keepExploring: [
     {
@@ -56,8 +84,8 @@ export const edition2024: ArchiveEdition = {
     },
   ],
   card: {
-    image: hero,
-    alt: "The State of the Open Home 2024 studio set during the broadcast",
+    image: card,
+    alt: "The State of the Open Home 2024 team lined up behind the studio table",
     recapHref: RECAP,
   },
 };
