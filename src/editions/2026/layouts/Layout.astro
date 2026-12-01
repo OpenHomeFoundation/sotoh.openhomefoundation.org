@@ -11,6 +11,8 @@ interface Props {
   noindex?: boolean;
   /** "gradient" = blue→pink page background (light text); "light" = pale blue (dark text). */
   theme?: "gradient" | "light";
+  /** Overrides --page-bg-gradient (archive editions with their own colours). */
+  background?: string;
 }
 
 const defaultTitle = "State of the Open Home - Open Home Foundation";
@@ -22,6 +24,7 @@ const {
   description = defaultDescription,
   noindex = false,
   theme = "light",
+  background,
 } = Astro.props;
 
 const fullTitle =
@@ -117,7 +120,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       plausible.init();
     </script>
   </head>
-  <body class={`theme-${theme}`}>
+  <body class={`theme-${theme}`} style={background ? `--page-bg-gradient: ${background}` : undefined}>
     <slot name="header" />
     <div id="smooth-wrapper">
       <div id="smooth-content">

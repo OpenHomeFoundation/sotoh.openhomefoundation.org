@@ -18,13 +18,24 @@ interface Props {
   edition: ArchiveEdition;
 }
 const { edition } = Astro.props;
-const otherEditions = archiveEditions.filter((e) => e.year !== edition.year);
+// Closest years first; on a tie the newer one comes first (as in Figma).
+const otherEditions = archiveEditions
+  .filter((e) => e.year !== edition.year)
+  .sort(
+    (a, b) =>
+      Math.abs(a.year - edition.year) - Math.abs(b.year - edition.year) ||
+      b.year - a.year,
+  );
+// 2024 uses dark navy text on its light gradient. The hero, closing section
+// and footer sit on photos or dark backgrounds, so they keep light text.
+const toned = { "tone-dark": edition.theme?.tone === "dark" };
 ---
 
 <Layout
   title={`State of the Open Home ${edition.year}`}
   description={edition.description}
   theme="gradient"
+  background={edition.theme?.background}
 >
   <Header
     slot="header"
@@ -41,19 +52,19 @@ const otherEditions = archiveEditions.filter((e) => e.year !== edition.year);
       </section>
     )
   }
-  <section class="block" id="livestream">
+  <section class:list={["block", toned]} id="livestream">
     <Livestream edition={edition} />
   </section>
-  <section class="block block--bleed" id="speakers">
+  <section class:list={["block", "block--bleed", toned]} id="speakers">
     <Speakers edition={edition} />
   </section>
-  <section class="block block--bleed" id="gallery">
+  <section class:list={["block", "block--bleed", toned]} id="gallery">
     <Gallery edition={edition} />
   </section>
-  <section class="block" id="keep-exploring">
+  <section class:list={["block", toned]} id="keep-exploring">
     <KeepExploring links={edition.keepExploring} />
   </section>
-  <section class="block" id="past-editions">
+  <section class:list={["block", toned]} id="past-editions">
     <PastEditions editions={otherEditions} />
   </section>
   <section class="block block--hero" id="the-conversation-continues">
@@ -89,5 +100,12 @@ const otherEditions = archiveEditions.filter((e) => e.year !== edition.year);
     &--bleed {
       overflow: hidden;
     }
+  }
+
+  // Text, icons and round buttons follow --text-on-dark (via currentColor);
+  // card borders stay light grey, as in the design.
+  .tone-dark {
+    --text-on-dark: var(--ohf-dark-blue);
+    color: var(--text-on-dark);
   }
 </style>

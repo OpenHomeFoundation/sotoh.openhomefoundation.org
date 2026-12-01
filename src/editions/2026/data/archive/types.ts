@@ -46,10 +46,19 @@ export interface SpeakerPhoto {
   name: string;
 }
 
+/** Page colours for an edition. Omit to use the 2026 blue→pink gradient. */
+export interface EditionTheme {
+  /** CSS background-image for the page. */
+  background: string;
+  /** Text colour on the gradient: "light" (default) or "dark" navy. */
+  tone?: "light" | "dark";
+}
+
 export interface ArchiveEdition {
   year: number;
   /** <meta name="description"> for the page. */
   description: string;
+  theme?: EditionTheme;
   hero: {
     image: ImageMetadata;
     alt: string;
