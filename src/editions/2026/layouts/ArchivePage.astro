@@ -1,0 +1,111 @@
+---
+// One archived State of the Open Home edition, in the 2026 archive design.
+// Rendered for every year in data/archive by src/pages/[year]/index.astro.
+import Layout from "./Layout.astro";
+import Header from "../components/Header.astro";
+import Ticket from "../components/Ticket.astro";
+import Footer from "../sections/Footer.astro";
+import ConversationContinues from "../sections/ConversationContinues.astro";
+import ArchiveHero from "../sections/archive/ArchiveHero.astro";
+import Livestream from "../sections/archive/Livestream.astro";
+import Speakers from "../sections/archive/Speakers.astro";
+import Gallery from "../sections/archive/Gallery.astro";
+import KeepExploring from "../sections/archive/KeepExploring.astro";
+import PastEditions from "../sections/archive/PastEditions.astro";
+import { archiveEditions, type ArchiveEdition } from "../data/archive";
+
+interface Props {
+  edition: ArchiveEdition;
+}
+const { edition } = Astro.props;
+// Closest years first; on a tie the newer one comes first (as in Figma).
+const otherEditions = archiveEditions
+  .filter((e) => e.year !== edition.year)
+  .sort(
+    (a, b) =>
+      Math.abs(a.year - edition.year) - Math.abs(b.year - edition.year) ||
+      b.year - a.year,
+  );
+// 2024 uses dark navy text on its light gradient. The hero, closing section
+// and footer sit on photos or dark backgrounds, so they keep light text.
+const toned = { "tone-dark": edition.theme?.tone === "dark" };
+---
+
+<Layout
+  title={`State of the Open Home ${edition.year}`}
+  description={edition.description}
+  theme="gradient"
+  background={edition.theme?.background}
+>
+  <Header
+    slot="header"
+    cta={{ label: `Watch the ${edition.year} event`, href: "#livestream" }}
+  />
+
+  <section class="block block--hero">
+    <ArchiveHero edition={edition} />
+  </section>
+  {
+    edition.showTicket && (
+      <section class="block block--ticket" id="ticket" aria-label="Event ticket">
+        <Ticket />
+      </section>
+    )
+  }
+  <section class:list={["block", toned]} id="livestream">
+    <Livestream edition={edition} />
+  </section>
+  <section class:list={["block", "block--bleed", toned]} id="speakers">
+    <Speakers edition={edition} />
+  </section>
+  <section class:list={["block", "block--bleed", toned]} id="gallery">
+    <Gallery edition={edition} />
+  </section>
+  <section class:list={["block", toned]} id="keep-exploring">
+    <KeepExploring links={edition.keepExploring} />
+  </section>
+  <section class:list={["block", toned]} id="past-editions">
+    <PastEditions editions={otherEditions} />
+  </section>
+  <section class="block block--hero" id="the-conversation-continues">
+    <ConversationContinues compactTitle linkToCurrent feedbackLink={!!edition.showFeedback} />
+  </section>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style lang="scss">
+  @use "../styles/mixins/breakpoint.scss" as *;
+
+  .block {
+    padding-block: 2.5rem;
+
+    @include bp(tablet) {
+      padding-block: 5rem;
+    }
+
+    &--hero {
+      padding-block: 0;
+    }
+
+    &--ticket {
+      padding-inline: 1rem;
+      padding-bottom: 0;
+
+      @include bp(tablet) {
+        padding-top: 5rem;
+      }
+    }
+
+    &--bleed {
+      overflow: hidden;
+    }
+  }
+
+  // Text, icons and round buttons follow --text-on-dark (via currentColor);
+  // card borders stay light grey, as in the design.
+  .tone-dark {
+    --text-on-dark: var(--ohf-dark-blue);
+    color: var(--text-on-dark);
+  }
+</style>

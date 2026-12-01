@@ -1,0 +1,149 @@
+---
+// Glass speaker card with a photo, name and role (2024/2025 archive design).
+// Without props it renders an empty placeholder card.
+import { Image } from "astro:assets";
+import type { SpeakerPhoto } from "../data/archive/types";
+
+type Props = Partial<SpeakerPhoto>;
+
+const { firstName, lastName, role, company, image } = Astro.props;
+const name = [firstName, lastName].filter(Boolean).join(" ");
+const missingRole = !!image && !role && !company;
+
+if (missingRole) {
+  console.warn(`[PhotoSpeakerCard] TODO: no role for ${name} yet (${Astro.url.pathname})`);
+}
+---
+
+{
+  image ? (
+    <div class="photo-speaker-card">
+      <Image
+        class="photo-speaker-card__image"
+        src={image}
+        alt={`A photo of ${name}`}
+        widths={[168, 251, 336, 502]}
+        sizes="(min-width: 768px) 251px, 168px"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="photo-speaker-card__text">
+        <p class="photo-speaker-card__name">
+          <span class="photo-speaker-card__first heading">{firstName}</span>
+          <span class="photo-speaker-card__last">{lastName}</span>
+        </p>
+        {
+          missingRole ? (
+            <p class="photo-speaker-card__role photo-speaker-card__role--todo heading" data-todo="Missing role">
+              Add role
+            </p>
+          ) : (
+            <p class="photo-speaker-card__role heading">
+              {role}
+              {role && company && <br />}
+              {company}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  ) : (
+    <div class="photo-speaker-card photo-speaker-card--placeholder" aria-hidden="true">
+      <span>Speaker card</span>
+    </div>
+  )
+}
+
+<style lang="scss">
+  @use "../styles/mixins/breakpoint.scss" as *;
+  @use "../styles/mixins/card" as *;
+
+  // Same footprint as SpeakerCard so both work in the speakers carousel.
+  .photo-speaker-card {
+    @include glass-card;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 208px;
+    min-height: 366px;
+    padding: 1.25rem;
+    text-align: left;
+
+    @include bp(tablet) {
+      max-width: 291px;
+      height: 560px;
+      gap: 2.5rem;
+    }
+
+    &__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 251 / 352;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    p,
+    .heading {
+      color: inherit;
+      text-align: left;
+      margin: 0;
+    }
+
+    &__name {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 0.75rem;
+      border-bottom: 0.5px solid var(--ohf-light-grey);
+      line-height: 1;
+      font-size: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);
+      letter-spacing: -0.02em;
+    }
+
+    &__first {
+      font-size: clamp(1.25rem, 0.9859rem + 1.1268vw, 2rem);
+      letter-spacing: 0;
+    }
+
+    &__role {
+      font-size: 0.625rem;
+      line-height: 1.1;
+      text-wrap: unset;
+
+      @include bp(tablet) {
+        font-size: 0.75rem;
+      }
+
+      // Only visible in `astro dev`, so the gap is obvious while building.
+      &--todo {
+        visibility: hidden;
+
+        :global(html[data-dev]) & {
+          visibility: visible;
+          outline: 2px dashed var(--sotoh-yellow);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    &--placeholder {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 291 / 560;
+      height: auto;
+      border-style: dashed;
+      font-family: var(--typography-heading-font-family);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+  }
+</style>
