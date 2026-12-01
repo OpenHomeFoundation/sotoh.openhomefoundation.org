@@ -44,7 +44,7 @@ export const edition2025: ArchiveEdition = {
       { firstName: "Marcel", lastName: "van der Veldt", role: "Lead of Ecosystem", company: "Open Home Foundation", image: speaker("marcel") },
       { firstName: "Madelena", lastName: "Mak", role: "Lead of Product & Design", company: "Open Home Foundation", image: speaker("madelena") },
       { firstName: "Franck", lastName: "Nijhof", role: "Lead of Home Assistant", company: "Open Home Foundation", image: speaker("franck") },
-      { firstName: "Mike", lastName: "Hansen", role: null, company: null, image: speaker("mike") },
+      { firstName: "Mike", lastName: "Hansen", role: "Voice tech lead", company: null, image: speaker("mike") },
     ],
   },
   gallery: {

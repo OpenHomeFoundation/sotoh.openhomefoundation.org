@@ -40,9 +40,9 @@ export const edition2024: ArchiveEdition = {
     intro: "The people who took to the stage to share what we’d been building.",
     photos: [
       { firstName: "Paulus", lastName: "Schoutsen", role: "President", company: "Open Home Foundation", image: speaker("paulus") },
-      { firstName: "Mike", lastName: "Hansen", role: null, company: null, image: speaker("mike") },
+      { firstName: "Mike", lastName: "Hansen", role: "Voice tech lead", company: null, image: speaker("mike") },
       { firstName: "Franck", lastName: "Nijhof", role: "Lead of Home Assistant", company: "Open Home Foundation", image: speaker("franck") },
-      { firstName: "Uwe", lastName: "Bernitt", role: null, company: null, image: speaker("uwe") },
+      { firstName: "Uwe", lastName: "Bernitt", role: "Hardware lead", company: null, image: speaker("uwe") },
       { firstName: "Madelena", lastName: "Mak", role: "Lead of Product & Design", company: "Open Home Foundation", image: speaker("madelena") },
     ],
   },
