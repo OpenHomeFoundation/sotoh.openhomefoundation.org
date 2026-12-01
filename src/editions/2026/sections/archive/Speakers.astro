@@ -153,10 +153,10 @@ if (!cards.length && !photos.length) {
       const current = nearest();
       if (current !== settled) {
         settled = current;
-        // Illustrated cards hold the name as text; picture-only cards in alt.
+        // Cards hold the name as text; placeholders have none.
         const slide = slides[current];
         const name =
-          slide.querySelector(".speaker-card__name")?.textContent ??
+          slide.querySelector(".speaker-card__name, .photo-speaker-card__name")?.textContent ??
           slide.querySelector("img")?.alt ??
           "";
         const label = name.trim().replace(/\s+/g, " ");

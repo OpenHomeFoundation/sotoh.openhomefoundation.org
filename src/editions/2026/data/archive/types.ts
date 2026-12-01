@@ -39,11 +39,15 @@ export interface Speaker {
   theme: "light" | "dark";
 }
 
-/** A pre-designed, picture-only speaker card (used for 2024/2025). */
+/** A glass card with a photo, name and role (used for 2024/2025). */
 export interface SpeakerPhoto {
+  firstName: string;
+  lastName: string;
+  /** null = still to confirm; the card shows a placeholder in dev and warns at build. */
+  role: string | null;
+  company: string | null;
+  /** Portrait photo, cropped to 251:352 as in Figma. */
   image: ImageMetadata;
-  /** Accessible name, e.g. "Paulus Schoutsen, President, Open Home Foundation". */
-  name: string;
 }
 
 /** Page colours for an edition. Omit to use the 2026 blue→pink gradient. */
@@ -82,7 +86,7 @@ export interface ArchiveEdition {
     intro: string;
     /** Illustrated cards (2026). */
     cards?: Speaker[];
-    /** Picture-only cards. Empty → placeholder cards + build warning. */
+    /** Photo cards. Empty → placeholder cards + build warning. */
     photos?: SpeakerPhoto[];
   };
   gallery: {
